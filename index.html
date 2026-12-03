@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudShop — Интернет-магазин</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #20283a;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { margin: 0; }
+        .hero {
+            padding: 55px 8%;
+            background: #dbeafe;
+        }
+        .hero h2 { font-size: 36px; margin-bottom: 10px; }
+        .products {
+            padding: 30px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+        .product .emoji { font-size: 55px; }
+        .product button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #172554;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CloudShop</h1>
+        <div>Корзина: <span id="cart">0</span></div>
+    </header>
+
+    <section class="hero">
+        <h2>Добро пожаловать в CloudShop!</h2>
+        <p>Современный интернет-магазин на облачной инфраструктуре.</p>
+    </section>
+
+    <main class="products">
+        <div class="product">
+            <div class="emoji">💻</div>
+            <h3>Ноутбук</h3>
+            <p>Цена: 350 000 ₸</p>
+            <button onclick="addToCart()">В корзину</button>
+        </div>
+        <div class="product">
+            <div class="emoji">📱</div>
+            <h3>Смартфон</h3>
+            <p>Цена: 220 000 ₸</p>
+            <button onclick="addToCart()">В корзину</button>
+        </div>
+        <div class="product">
+            <div class="emoji">🎧</div>
+            <h3>Наушники</h3>
+            <p>Цена: 35 000 ₸</p>
+            <button onclick="addToCart()">В корзину</button>
+        </div>
+    </main>
+
+    <footer>
+        CloudShop — лабораторная работа №14
+    </footer>
+
+    <script>
+        let cart = 0;
+
+        function addToCart() {
+            cart++;
+            document.getElementById("cart").textContent = cart;
+        }
+    </script>
+</body>
+</html>
